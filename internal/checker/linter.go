@@ -133,9 +133,7 @@ var excludeFilePatterns = []string{
 	"cmd/dodone/main.go",
 	"internal/checker/linter.go",
 	"internal/contract/contract.go",
-	"internal/config/config.go",
 	"internal/ecosystem/ecosystem.go",
-	"internal/evaluator/engine.go",
 	"internal/prompts/templates.go",
 	"internal/report/report.go",
 	"dod-contract.yaml",
@@ -402,15 +400,21 @@ func checkDeadCode(root string) PillarResult {
 		if strings.Contains(output, "declared and not used") || strings.Contains(output, "unused") {
 			r.Passed = false
 			r.Findings = append(r.Findings, Finding{
-				Message: "ungenutzte Symbole gefunden (go vet)",
-				FixHint: "entferne ungenutzte Variablen/Imports oder verwende sie",
+				Message:  "ungenutzte Symbole gefunden (go vet)",
+				FixHint:  "entferne ungenutzte Variablen/Imports oder verwende sie",
 				Severity: "MINOR",
 			})
 			r.SubResults["output"] = truncate(output, 300)
 		} else if exitCode == 0 {
 			r.Passed = true
 		} else {
-			r.Passed = true
+			r.Passed = false
+			r.Findings = append(r.Findings, Finding{
+				Message:  "go vet exited non-zero (unknown issue)",
+				FixHint:  "führe 'go vet ./...' aus und untersuche den Output",
+				Severity: "MAJOR",
+			})
+			r.SubResults["output"] = truncate(output, 300)
 		}
 	} else {
 		r.Skipped = true

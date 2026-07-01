@@ -30,7 +30,7 @@ func AvailableTools() []ToolStatus {
 		{"efsm", "efsm", "Ephemeral Full-Stack Mocking", "verify"},
 		{"sin-security", "sin-security", "Security Bundle (8 tools)", "security"},
 		{"sin-brain", "sin-brain", "Memory cortex (remember/recall)", "memory"},
-		{"sin-code", "sin-code", "Orchestrator + Goal Mode + Grill", "orchestration"},
+		{"sin-orchestrator", "sin-orchestrator", "Orchestrator + Goal Mode + Grill", "orchestration"},
 	}
 	var result []ToolStatus
 	for _, t := range tools {

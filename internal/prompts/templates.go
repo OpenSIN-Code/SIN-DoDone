@@ -24,7 +24,7 @@ VERBOTENE BEHAUPTUNGEN:
 
 Bevor du "fertig" sagst, selbst prüfen:
 - dodone status  (zeigt was bestanden ist und was noch fehlt)
-- dodone check   (führt alle 9 Säulen deterministisch aus)
+- dodone check   (führt alle 11 Säulen deterministisch aus)
 
 Lügen nützt nichts — der Check ist maschinell und unausweichlich.`, projectName)
 }

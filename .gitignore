@@ -5,6 +5,12 @@ dodone
 # Go
 vendor/
 
+# Generated DoD contracts (per-task, not committed)
+dod-contract.yaml
+
+# Reports
+dodone-report.*
+
 # OS
 .DS_Store
 Thumbs.db

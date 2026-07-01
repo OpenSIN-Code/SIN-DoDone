@@ -10,9 +10,8 @@ definition_of_done:
     - "FIXME"
     - "panic("
     - "// Hier Logik einfügen"
+    - "pass  #"
+    - "NotImplemented"
+    - "unimplemented!"
   required_files:
     - "README.md"
-
-validation_settings:
-  strict_mode: true
-  timeout_seconds: 30

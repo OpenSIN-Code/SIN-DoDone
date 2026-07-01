@@ -182,9 +182,13 @@ func FormatStatus(result checker.ScanResult) string {
 	var b strings.Builder
 	b.WriteString("SIN-DoDone Status\n")
 	b.WriteString("=================\n\n")
-	b.WriteString(fmt.Sprintf("Progress: %d/%d Säulen bestanden (%.0f%%)\n\n",
-		result.PassedCount, result.TotalChecks,
-		float64(result.PassedCount)/float64(result.TotalChecks)*100))
+	if result.TotalChecks > 0 {
+		b.WriteString(fmt.Sprintf("Progress: %d/%d Säulen bestanden (%.0f%%)\n\n",
+			result.PassedCount, result.TotalChecks,
+			float64(result.PassedCount)/float64(result.TotalChecks)*100))
+	} else {
+		b.WriteString("Progress: keine Säulen definiert\n\n")
+	}
 
 	if result.FailedCount > 0 {
 		b.WriteString("OFFEN:\n")
