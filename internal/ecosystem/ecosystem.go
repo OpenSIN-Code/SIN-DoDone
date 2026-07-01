@@ -51,7 +51,15 @@ type ToolStatus struct {
 
 // RunTool executes an ecosystem tool and returns its exit code + output.
 func RunTool(name string, args ...string) (exitCode int, output string, err error) {
+	return RunToolInDir("", name, args...)
+}
+
+// RunToolInDir executes an ecosystem tool in the given directory.
+func RunToolInDir(dir, name string, args ...string) (exitCode int, output string, err error) {
 	cmd := exec.Command(name, args...)
+	if dir != "" {
+		cmd.Dir = dir
+	}
 	out, execErr := cmd.CombinedOutput()
 	if execErr != nil {
 		if exitErr, ok := execErr.(*exec.ExitError); ok {
