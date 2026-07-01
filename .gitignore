@@ -1,0 +1,10 @@
+# Binaries
+dodone
+*.exe
+
+# Go
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db

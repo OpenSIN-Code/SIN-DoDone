@@ -1,0 +1,18 @@
+# SIN-DoDone Konfigurationsdatei
+version: "1.0"
+project_name: "SIN-DoDone-Enforcer"
+
+definition_of_done:
+  require_tests: true
+  require_linting: true
+  forbidden_patterns:
+    - "TODO"
+    - "FIXME"
+    - "panic("
+    - "// Hier Logik einfügen"
+  required_files:
+    - "README.md"
+
+validation_settings:
+  strict_mode: true
+  timeout_seconds: 30
