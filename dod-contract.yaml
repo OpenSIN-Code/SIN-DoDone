@@ -1,0 +1,25 @@
+version: "1.0"
+task: "SIN-DoDone CLI Tool"
+project_name: "SIN-DoDone"
+
+pillars:
+  no_placeholders:
+    enabled: true
+    forbidden_patterns:
+      - "TODO"
+      - "FIXME"
+      - "panic("
+  tests_pass:
+    enabled: true
+    auto_detect: true
+  build_lint:
+    enabled: true
+    auto_detect: true
+  required_artifacts:
+    enabled: true
+    files:
+      - "README.md"
+  requirements_coverage:
+    enabled: false
+  no_dead_code:
+    enabled: true
